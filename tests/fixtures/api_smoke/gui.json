@@ -1,0 +1,24 @@
+{
+  "model": "fixture-only",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<seed:tool_call><function name=\"click\"><parameter name=\"point\" string=\"true\"><point>500 500</point></parameter></function></seed:tool_call>"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1300,
+    "completion_tokens": 50,
+    "total_tokens": 1350,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10
+    }
+  }
+}

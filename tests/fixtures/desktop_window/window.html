@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskAgent P1-WINDOW</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; }
+  main { position: relative; width: 320px; height: 200px; background: #e9edf2; }
+  main > * { position: absolute; box-sizing: border-box; }
+  #target { left: 12px; top: 12px; width: 100px; height: 32px; background: #246baa; color: white; }
+  #target.hit { background: #1b804f; }
+  #input { left: 12px; top: 56px; width: 296px; height: 32px; }
+  #rows { left: 12px; top: 100px; width: 296px; height: 48px; overflow-y: auto; background: #dae5ed; }
+  #rows div { height: 24px; padding-left: 4px; }
+  #status { left: 12px; top: 160px; width: 200px; height: 32px; background: #f8fafc; }
+  #reset { left: 224px; top: 160px; width: 84px; height: 32px; }
+</style>
+<main aria-label="DeskAgent test surface">
+  <button id="target" draggable="true">Target</button>
+  <input id="input" aria-label="Test input" autocomplete="off" spellcheck="false">
+  <section id="rows" aria-label="Scrollable rows"></section>
+  <output id="status" aria-live="polite"></output>
+  <button id="reset">Reset</button>
+</main>
+<script>
+  const target = document.getElementById("target");
+  const input = document.getElementById("input");
+  const rows = document.getElementById("rows");
+  const feedback = document.getElementById("status");
+  let hits = 0;
+  let draggingTarget = false;
+  function receipt(kind) {
+    feedback.textContent = kind + "    Hits " + hits;
+  }
+  for (let i = 0; i <= 100; i++) {
+    const row = document.createElement("div");
+    row.textContent = "Row " + String(i).padStart(2, "0");
+    rows.append(row);
+  }
+  target.addEventListener("click", () => {
+    hits++;
+    target.classList.add("hit");
+    receipt("target");
+  });
+  target.addEventListener("contextmenu", event => {
+    event.preventDefault();
+    receipt("right_click");
+  });
+  target.addEventListener("dragstart", event => {
+    draggingTarget = true;
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("application/x-deskagent-fixture", "target");
+  });
+  target.addEventListener("dragend", () => { draggingTarget = false; });
+  rows.addEventListener("dragover", event => {
+    if (draggingTarget) event.preventDefault();
+  });
+  rows.addEventListener("drop", event => {
+    event.preventDefault();
+    if (draggingTarget) receipt("drop");
+  });
+  input.addEventListener("focus", () => receipt("focus"));
+  input.addEventListener("input", event => {
+    receipt(event.inputType === "deleteContentBackward" ? "backspace" : "input");
+  });
+  input.addEventListener("keydown", event => {
+    if (event.metaKey && event.key.toLowerCase() === "a") receipt("select_all");
+  });
+  rows.addEventListener("wheel", () => receipt("scroll"), {passive: true});
+  document.getElementById("reset").addEventListener("click", () => {
+    hits = 0;
+    input.value = "";
+    input.setSelectionRange(0, 0);
+    rows.scrollTop = 0;
+    target.classList.remove("hit");
+    receipt("ready");
+  });
+  function interrupt() {
+    document.querySelector("main").inert = true;
+    receipt("interrupted");
+  }
+  window.addEventListener("blur", interrupt);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) interrupt();
+  });
+  receipt("ready");
+</script>
+</html>

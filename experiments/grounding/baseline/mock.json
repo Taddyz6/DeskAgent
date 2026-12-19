@@ -1,0 +1,24 @@
+{
+  "schema_version": "deskagent.contracts.v1",
+  "sample_version": "synthetic-v1",
+  "model_version": "mock-hand-v1",
+  "dev": [
+    {"sample_id": "blue-square", "frame_id": "synthetic-v1-blue-square", "coordinate_space": "screenshot_pixels", "point": {"x": 32, "y": 32}},
+    {"sample_id": "address", "frame_id": "synthetic-v1-address", "coordinate_space": "screenshot_pixels", "point": {"x": 36, "y": 40}},
+    {"sample_id": "new-tab", "frame_id": "synthetic-v1-new-tab", "coordinate_space": "screenshot_pixels", "point": {"x": 242, "y": 20}},
+    {"sample_id": "back", "frame_id": "synthetic-v1-back", "coordinate_space": "screenshot_pixels", "point": {"x": 51.75, "y": 79.75}},
+    {"sample_id": "seven", "frame_id": "synthetic-v1-seven", "coordinate_space": "screenshot_pixels", "point": {"x": 40, "y": 80}},
+    {"sample_id": "add", "frame_id": "synthetic-v1-add", "coordinate_space": "screenshot_pixels", "point": {"x": 192, "y": 107}},
+    {"sample_id": "save", "frame_id": "synthetic-v1-save", "coordinate_space": "screenshot_pixels", "point": {"x": 30, "y": 48}},
+    {"sample_id": "title", "frame_id": "synthetic-v1-title", "coordinate_space": "screenshot_pixels", "point": null, "parse_failed": true},
+    {"sample_id": "sound", "frame_id": "synthetic-v1-sound", "coordinate_space": "screenshot_pixels", "point": {"x": 19, "y": 42}},
+    {"sample_id": "ok", "frame_id": "synthetic-v1-ok", "coordinate_space": "screenshot_pixels", "point": null}
+  ],
+  "test": [
+    {"sample_id": "history", "frame_id": "synthetic-v1-history", "coordinate_space": "screenshot_pixels", "point": {"x": 260, "y": 117}},
+    {"sample_id": "search", "frame_id": "synthetic-v1-search", "coordinate_space": "screenshot_pixels", "point": {"x": 143, "y": 35}},
+    {"sample_id": "clear", "frame_id": "synthetic-v1-clear", "coordinate_space": "screenshot_pixels", "point": {"x": 132, "y": 84}},
+    {"sample_id": "wrap", "frame_id": "synthetic-v1-wrap", "coordinate_space": "screenshot_pixels", "point": null, "parse_failed": true},
+    {"sample_id": "help", "frame_id": "synthetic-v1-help", "coordinate_space": "screenshot_pixels", "point": {"x": 270, "y": 65}}
+  ]
+}

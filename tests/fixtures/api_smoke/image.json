@@ -1,0 +1,13 @@
+{
+  "model": "fixture-only",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "BLUE"
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}

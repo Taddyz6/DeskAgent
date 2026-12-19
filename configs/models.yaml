@@ -1,0 +1,43 @@
+# P2-GATE 离线联测快照。记录测试装配参数，当前应用不自动加载此文件。
+schema_version: deskagent.contracts.v1
+mode: replay
+dry_run: true
+live:
+  enabled: false
+  model_id: null
+  upload_enabled: false
+  budget_fen: 0
+  pricing: null
+  selection: Q07
+replay:
+  model_id: fixture-only
+  prompt_source: scripts/test_api.py
+  response_fixture: tests/fixtures/api_smoke/gui.json
+  image_fixture: tests/fixtures/api_smoke/blue_square.png.b64
+  png_sha256: e632a217881227254cee482a4dbf323bac089cd6a6e6bb1f7973f5bdd0580ecf
+  route: /api/v3/chat/completions
+  stream: false
+  allowed_provider_actions: [click]
+  timeout_s: 1
+  max_retries: 1
+  max_frame_age_s: 5
+  # 每个 STEP 合成样例各自创建网关和预算。费率仅为测试值。
+  simulated_budget:
+    max_attempts: 2
+    limit_fen: 2
+    input_token_bound: 10000
+    output_token_bound: 1000
+    input_fen_per_million: 60
+    output_fen_per_million: 400
+grounding:
+  manifest: experiments/grounding/baseline/manifest.json
+  sample_version: synthetic-v1
+  step_policy: step-center-v1
+  hand_control: mock-hand-v1
+  coordinate_space: screenshot_pixels
+  dev:
+    count: 11
+    generated_manifest_sha256: d084994201af71316ee45a1e50cc0d671bfcede1fb2f8c63e56df684a7c8dd5f
+  test:
+    count: 5
+    generated_manifest_sha256: 7a5dcf97e29abcc6a9cea88c060dba6b1256a82721713ec4ede6a559abeb9e4a

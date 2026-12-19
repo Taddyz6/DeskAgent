@@ -1,0 +1,36 @@
+{
+  "schema_version": "deskagent.contracts.v1",
+  "origin": "Local, synthetic Action records for preview only. Never pass these to the Seed parser.",
+  "actions": [
+    {
+      "action_id": "input", "frame_id": "frame-1", "action": "type",
+      "target": "draft", "expected_effect": "text inserted",
+      "parameters": {"text": "  测试 draft  "}
+    },
+    {
+      "action_id": "keys", "frame_id": "frame-1", "action": "hotkey",
+      "target": "draft", "expected_effect": "selection changed",
+      "parameters": {"keys": ["cmd", "shift", "left"]}
+    },
+    {
+      "action_id": "wheel", "frame_id": "frame-1", "action": "scroll",
+      "target": "panel", "expected_effect": "lower content visible",
+      "parameters": {"direction": "down", "amount": 3}
+    },
+    {
+      "action_id": "pause", "frame_id": "frame-1", "action": "wait",
+      "target": "panel", "expected_effect": "ready",
+      "parameters": {"seconds": 30}
+    },
+    {
+      "action_id": "stop", "frame_id": "frame-1", "action": "finish",
+      "target": "panel", "expected_effect": "verified separately",
+      "parameters": {"result": "panel appears ready"}
+    },
+    {
+      "action_id": "question", "frame_id": "frame-1", "action": "ask_user",
+      "target": "panel", "expected_effect": "human review",
+      "parameters": {"reason": "confirm selection"}
+    }
+  ]
+}

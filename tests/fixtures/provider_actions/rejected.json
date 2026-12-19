@@ -1,0 +1,19 @@
+{
+  "origin": "Handwritten negative examples for the P0 single-click prompt. No provider receipts.",
+  "examples": {
+    "ui-tars-v1-expression": "Action: click(start_box='(500,500)')",
+    "ui-tars-1.5-unknown-processor-size": "Action: click(start_box='<|box_start|>(32,32)<|box_end|>')",
+    "tool-calls": "{\"tool_calls\":[{\"function\":{\"name\":\"click\"}}]}",
+    "left_double": "<seed:tool_call><function name=\"left_double\"><parameter name=\"point\" string=\"true\"><point>500 500</point></parameter></function></seed:tool_call>",
+    "right_single": "<seed:tool_call><function name=\"right_single\"><parameter name=\"point\" string=\"true\"><point>500 500</point></parameter></function></seed:tool_call>",
+    "drag": "<seed:tool_call><function name=\"drag\"><point>1 2</point><point>3 4</point></function></seed:tool_call>",
+    "type": "<seed:tool_call><function name=\"type\"><parameter name=\"text\" string=\"true\">  draft  </parameter></function></seed:tool_call>",
+    "type-with-submit": "<seed:tool_call><function name=\"type\"><parameter name=\"text\" string=\"true\">draft\n</parameter></function></seed:tool_call>",
+    "hotkey": "<seed:tool_call><function name=\"hotkey\"><parameter name=\"keys\" string=\"true\">cmd+shift+a</parameter></function></seed:tool_call>",
+    "scroll-without-units": "<seed:tool_call><function name=\"scroll\"><parameter name=\"point\" string=\"true\"><point>500 500</point></parameter><parameter name=\"direction\" string=\"true\">down</parameter></function></seed:tool_call>",
+    "wait-without-duration": "<seed:tool_call><function name=\"wait\"></function></seed:tool_call>",
+    "finish": "<seed:tool_call><function name=\"finish\"></function></seed:tool_call>",
+    "ambiguous-end": "Task complete.",
+    "internal-action": "{\"action\":\"wait\",\"parameters\":{\"seconds\":1},\"frame_id\":\"frame-1\",\"action_id\":\"forged\",\"target\":\"panel\",\"expected_effect\":\"ready\"}"
+  }
+}

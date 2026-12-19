@@ -1,0 +1,36 @@
+# Intel macOS 14 / CPython 3.11 · P0 已安装的运行组合及其传递依赖
+# pynput 仅验证 dummy 导入。OpenAI SDK 仅验证导入。实测范围见 P0-GATE 交接。
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+h11==0.16.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.21
+jiter==0.19.0
+markdown-it-py==4.3.0
+mdurl==0.1.2
+mss==10.2.0
+numpy==2.2.6
+openai==3.66.0
+opencv-python==4.11.0.86
+pillow==13.0.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+pynput==1.8.2
+pyobjc-core==13.1
+pyobjc-framework-applicationservices==13.1
+pyobjc-framework-cocoa==13.1
+pyobjc-framework-coretext==13.1
+pyobjc-framework-quartz==13.1
+python-dotenv==1.2.4
+pyyaml==6.0.4
+rich==15.0.0
+shellingham==1.5.4
+six==1.17.0
+sniffio==1.3.1
+truststore==0.10.5
+typer==0.29.3
+typing-extensions==4.16.0
+typing-inspection==0.4.5

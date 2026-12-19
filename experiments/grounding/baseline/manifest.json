@@ -1,0 +1,24 @@
+{
+  "schema_version": "deskagent.contracts.v1",
+  "sample_version": "synthetic-v1",
+  "coordinate_space": "screenshot_pixels",
+  "samples": [
+    {"sample_id": "blue-square", "split": "dev", "app": "P0", "control": "square", "instruction": "Click the blue square.", "target_bbox": [24, 24, 40, 40], "source": "api_smoke"},
+    {"sample_id": "address", "split": "dev", "app": "Chrome", "control": "input", "label": "Address", "instruction": "Click the address field.", "target_bbox": [36, 40, 220, 64]},
+    {"sample_id": "new-tab", "split": "dev", "app": "Chrome", "control": "icon", "label": "+", "instruction": "Click the plus icon to open a tab.", "target_bbox": [228, 12, 242, 26]},
+    {"sample_id": "back", "split": "dev", "app": "Finder", "control": "icon", "label": "<", "instruction": "Click the back arrow.", "target_bbox": [20, 48, 52, 80]},
+    {"sample_id": "tags", "split": "dev", "app": "Finder", "control": "checkbox", "label": "Tags", "instruction": "Click the Tags checkbox.", "target_bbox": [64, 84, 76, 96]},
+    {"sample_id": "seven", "split": "dev", "app": "Calculator", "control": "button", "label": "7", "instruction": "Click the 7 key.", "target_bbox": [24, 44, 60, 80]},
+    {"sample_id": "add", "split": "dev", "app": "Calculator", "control": "button", "label": "+", "instruction": "Click the addition key.", "target_bbox": [176, 92, 208, 124]},
+    {"sample_id": "save", "split": "dev", "app": "TextEdit", "control": "button", "label": "Save", "instruction": "Click Save.", "target_bbox": [156, 88, 228, 114]},
+    {"sample_id": "title", "split": "dev", "app": "TextEdit", "control": "input", "label": "Title", "instruction": "Click the title field.", "target_bbox": [24, 56, 232, 88]},
+    {"sample_id": "sound", "split": "dev", "app": "System", "control": "checkbox", "label": "Sound", "instruction": "Click the Sound checkbox.", "target_bbox": [16, 38, 28, 50]},
+    {"sample_id": "ok", "split": "dev", "app": "System", "control": "button", "label": "OK", "instruction": "Click OK.", "target_bbox": [144, 92, 212, 118]},
+
+    {"sample_id": "history", "split": "test", "app": "Chrome", "control": "button", "label": "History", "instruction": "Click History.", "target_bbox": [204, 100, 300, 134]},
+    {"sample_id": "search", "split": "test", "app": "Finder", "control": "input", "label": "Search", "instruction": "Click the search field.", "target_bbox": [144, 20, 304, 46]},
+    {"sample_id": "clear", "split": "test", "app": "Calculator", "control": "button", "label": "AC", "instruction": "Click the all-clear key.", "target_bbox": [110, 62, 154, 106]},
+    {"sample_id": "wrap", "split": "test", "app": "TextEdit", "control": "checkbox", "label": "Wrap", "instruction": "Click the Wrap checkbox.", "target_bbox": [120, 128, 132, 140]},
+    {"sample_id": "help", "split": "test", "app": "System", "control": "icon", "label": "?", "instruction": "Click the help icon.", "target_bbox": [268, 56, 288, 76]}
+  ]
+}
